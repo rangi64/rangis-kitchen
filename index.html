@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Rangi's Kitchen – Traditional Recipes</title>
+<title>Rangi's Kitchen â€“ Traditional Recipes</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Rangi's Kitchen: over 580 traditional South Indian recipes – dosa, kuzhambu, chutneys, sweets, snacks and more.">
+<meta name="description" content="Rangi's Kitchen: over 580 traditional South Indian recipes â€“ dosa, kuzhambu, chutneys, sweets, snacks and more.">
 <meta name="theme-color" content="#b5451b">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -21,10 +21,10 @@
   <h1>Rangi's Kitchen</h1>
   <p>Traditional recipes, cooked with love and shared with you.</p>
   <div class="sbox">
-    <input id="q" type="search" placeholder="Search recipes – try dosa, sambar, payasam…" autocomplete="off" aria-label="Search recipes">
+    <input id="q" type="search" placeholder="Search recipes â€“ try dosa, sambar, payasamâ€¦" autocomplete="off" aria-label="Search recipes">
     <div id="res" class="results"></div>
   </div>
-  <div class="chips"><span id="n1">580 recipes</span><span>Tiffin · Rice · Sweets · Curries</span><span>Photos included</span></div>
+  <div class="chips"><span id="n1">580 recipes</span><span>Tiffin Â· Rice Â· Sweets Â· Curries</span><span>Photos included</span></div>
 </div></section>
 
 <main class="wrap">
@@ -33,18 +33,18 @@
   <div id="cats" class="grid"></div>
 
   <h2 class="sec">A taste of Rangi's Kitchen</h2>
-  <p class="sub">A short video of some of our dishes (47 seconds, with music).</p>
+  <p class="sub">A short video of some of our dishes (49 seconds, with music).</p>
   <div class="vwrap"><video id="vid" controls playsinline preload="metadata" poster="video/poster.jpg"><source src="video/sampler.mp4" type="video/mp4">Your browser cannot play this video.</video></div>
 
   <h2 class="sec">Recipe to try today</h2>
-  <p class="sub">A different pick each day – or tap for another one.</p>
+  <p class="sub">A different pick each day â€“ or tap for another one.</p>
   <div id="pick" class="pick"></div>
 </main>
 
 <footer class="foot"><div class="wrap">
-  <p><b>Rangi's Kitchen</b> – Traditional Recipes</p>
-  <p><a href="recipes/index.html">All recipes</a> · <a href="https://rangi64.wordpress.com/">Visit the blog</a></p>
-  <p>Tip: on your phone, tap Share (iPhone) or the ⋮ menu (Android) and choose “Add to Home Screen” to keep this like an app.</p>
+  <p><b>Rangi's Kitchen</b> â€“ Traditional Recipes</p>
+  <p><a href="recipes/index.html">All recipes</a> Â· <a href="https://rangi64.wordpress.com/">Visit the blog</a></p>
+  <p>Tip: on your phone, tap Share (iPhone) or the â‹® menu (Android) and choose â€œAdd to Home Screenâ€ to keep this like an app.</p>
 </div></footer>
 
 <script src="recipes-data.js"></script>
@@ -67,7 +67,7 @@ CATS.forEach(function(c){
   var pic=withImg.length?withImg[Math.floor(withImg.length/2)].i:'';
   h+='<a class="cat" href="recipes/index.html#'+c[0]+'">'+(pic?'<img loading="lazy" alt="" src="images/'+pic+'">':'')+'<b>'+esc(c[1])+'</b><em>'+items.length+' recipes</em></a>';
 });
-h+='<a class="cat" href="recipes/index.html#all"><b>See everything</b><em>All '+R.length+' recipes A–Z</em></a>';
+h+='<a class="cat" href="recipes/index.html#all"><b>See everything</b><em>All '+R.length+' recipes Aâ€“Z</em></a>';
 cg.innerHTML=h;
 
 /* pick of the day */
@@ -89,7 +89,7 @@ q.addEventListener('input',function(){
   var hits=R.filter(function(r){return norm(r.t).indexOf(v)>-1});
   hits.sort(function(a,b){return (norm(a.t).indexOf(v)===0?0:1)-(norm(b.t).indexOf(v)===0?0:1)});
   var more=hits.length>10;hits=hits.slice(0,10);
-  res.innerHTML=hits.length?hits.map(function(r){return '<a href="'+link(r)+'">'+img(r)+'<div>'+esc(r.t)+'</div></a>'}).join('')+(more?'<a href="recipes/index.html#all"><div><small>See all matches in the full list →</small></div></a>':''):'<div class="none">No recipe found for “'+esc(q.value)+'”.</div>';
+  res.innerHTML=hits.length?hits.map(function(r){return '<a href="'+link(r)+'">'+img(r)+'<div>'+esc(r.t)+'</div></a>'}).join('')+(more?'<a href="recipes/index.html#all"><div><small>See all matches in the full list â†’</small></div></a>':''):'<div class="none">No recipe found for â€œ'+esc(q.value)+'â€.</div>';
   res.style.display='block';
 });
 document.addEventListener('click',function(e){if(!res.contains(e.target)&&e.target!==q)res.style.display='none'});
@@ -103,7 +103,7 @@ q.addEventListener('keydown',function(e){if(e.key==='Enter'){var a=res.querySele
     if(a.paused){a.play();b.classList.add('on');b.textContent='\u266A Music on'}else{a.pause();b.classList.remove('on');b.textContent='\u266A Music'}
   });
   var v=document.getElementById('vid');
-  if(v)v.addEventListener('play',function(){if(a&&!a.paused){a.pause();b.classList.remove('on');b.textContent='♪ Music'}});
+  if(v)v.addEventListener('play',function(){if(a&&!a.paused){a.pause();b.classList.remove('on');b.textContent='â™ª Music'}});
 })();
 </script>
 </body>
