@@ -2,38 +2,94 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rangi's Kitchen</title>
+<title>Rangi's Kitchen – Traditional Recipes</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Rangi's Kitchen: over 580 traditional South Indian recipes – dosa, kuzhambu, chutneys, sweets, snacks and more.">
+<meta name="theme-color" content="#b5451b">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="theme-color" content="#b5451b">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Rangi's Kitchen">
-<style>
-  body { margin: 0; padding: 32px 20px; font-family: system-ui, Arial, sans-serif; text-align: center; background: #fbf3ec; color: #3a2216; }
-  img { width: 96px; height: 96px; border-radius: 20px; }
-  h1 { font-size: 24px; margin-bottom: 4px; }
-  .sub { margin-top: 0; color: #7a5a48; }
-  a { display: block; max-width: 320px; margin: 20px auto; padding: 15px; border-radius: 10px; background: #b5451b; color: #fff; font-size: 18px; text-decoration: none; }
-  p { max-width: 360px; margin: 10px auto; line-height: 1.5; }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-<img src="icon-192.png" alt="">
-<h1>Rangi's Kitchen</h1>
-<p class="sub">Traditional Recipes</p>
-<a id="open" href="recipes/index.html">Open the recipes</a>
-<p><a href="https://rangi64.wordpress.com/" style="display:inline;background:none;color:#b5451b;padding:0;font-size:16px">Visit the blog</a></p>
-<p><b>To add this icon to your phone</b></p>
-<p>iPhone (Safari): tap Share, then "Add to Home Screen".</p>
-<p>Android (Chrome): tap &#8942;, then "Add to Home screen".</p>
+<body class="wide">
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><img src="icon-192.png" alt="">Rangi's Kitchen</a>
+  <nav class="nav"><a href="recipes/index.html">All recipes</a><a href="https://rangi64.wordpress.com/">Blog</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <h1>Rangi's Kitchen</h1>
+  <p>Traditional recipes, cooked with love and shared with you.</p>
+  <div class="sbox">
+    <input id="q" type="search" placeholder="Search recipes – try dosa, sambar, payasam…" autocomplete="off" aria-label="Search recipes">
+    <div id="res" class="results"></div>
+  </div>
+  <div class="chips"><span id="n1">580 recipes</span><span>Tiffin · Rice · Sweets · Curries</span><span>Photos included</span></div>
+</div></section>
+
+<main class="wrap">
+  <h2 class="sec">Browse by category</h2>
+  <p class="sub">Pick a section to see its recipes.</p>
+  <div id="cats" class="grid"></div>
+
+  <h2 class="sec">Recipe to try today</h2>
+  <p class="sub">A different pick each day – or tap for another one.</p>
+  <div id="pick" class="pick"></div>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <p><b>Rangi's Kitchen</b> – Traditional Recipes</p>
+  <p><a href="recipes/index.html">All recipes</a> · <a href="https://rangi64.wordpress.com/">Visit the blog</a></p>
+  <p>Tip: on your phone, tap Share (iPhone) or the ⋮ menu (Android) and choose “Add to Home Screen” to keep this like an app.</p>
+</div></footer>
+
+<script src="recipes-data.js"></script>
 <script>
-  // When started from the home screen icon, go straight to the recipes
-  if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) {
-    location.replace(document.getElementById('open').href);
-  }
+var CATS=[
+ ['dosa-varieties','Tiffin & Dosa'],['vegetable-cooking','Vegetable Dishes'],['kuzhambu-varities','Kuzhambu & Rasam'],
+ ['thogayal-and-chutneys','Thogayal & Chutneys'],['sweetssnacksnumkins','Sweets & Snacks'],['pachadiraithasalad','Pachadi, Raita & Salad'],
+ ['rice-dishes','Rice Dishes'],['recipes-shared-by','Shared by Friends'],['my-daughters-recipes',"My Daughter's Recipes"],
+ ['powders','Powders'],['poems','Tamil Poems']];
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function img(r){return r.i?'<img loading="lazy" alt="" src="images/'+r.i+'">':'<span class="ph"></span>'}
+function link(r){return 'recipes/'+r.f}
+document.getElementById('n1').textContent=R.length+' recipes';
+
+/* categories */
+var cg=document.getElementById('cats'),h='';
+CATS.forEach(function(c){
+  var items=R.filter(function(r){return r.c===c[0]});if(!items.length)return;
+  var withImg=items.filter(function(r){return r.i});
+  var pic=withImg.length?withImg[Math.floor(withImg.length/2)].i:'';
+  h+='<a class="cat" href="recipes/index.html#'+c[0]+'">'+(pic?'<img loading="lazy" alt="" src="images/'+pic+'">':'')+'<b>'+esc(c[1])+'</b><em>'+items.length+' recipes</em></a>';
+});
+h+='<a class="cat" href="recipes/index.html#all"><b>See everything</b><em>All '+R.length+' recipes A–Z</em></a>';
+cg.innerHTML=h;
+
+/* pick of the day */
+var good=R.filter(function(r){return r.i&&r.c&&r.c!=='poems'&&r.c!=='powders'});
+var d=new Date(),seed=d.getFullYear()*372+d.getMonth()*31+d.getDate(),cur=seed%good.length;
+function showPick(){
+  var r=good[cur];
+  document.getElementById('pick').innerHTML='<img alt="'+esc(r.t)+'" src="images/'+r.i+'"><div><span class="tag">Today\'s pick</span><h3>'+esc(r.t)+'</h3><a class="btn" href="'+link(r)+'">View recipe</a><button class="btn alt" id="another">Another one</button></div>';
+  document.getElementById('another').onclick=function(){cur=Math.floor(Math.random()*good.length);showPick()};
+}
+showPick();
+
+/* search */
+var q=document.getElementById('q'),res=document.getElementById('res');
+function norm(s){return s.toLowerCase()}
+q.addEventListener('input',function(){
+  var v=norm(q.value.trim());
+  if(!v){res.style.display='none';return}
+  var hits=R.filter(function(r){return norm(r.t).indexOf(v)>-1});
+  hits.sort(function(a,b){return (norm(a.t).indexOf(v)===0?0:1)-(norm(b.t).indexOf(v)===0?0:1)});
+  var more=hits.length>10;hits=hits.slice(0,10);
+  res.innerHTML=hits.length?hits.map(function(r){return '<a href="'+link(r)+'">'+img(r)+'<div>'+esc(r.t)+'</div></a>'}).join('')+(more?'<a href="recipes/index.html#all"><div><small>See all matches in the full list →</small></div></a>':''):'<div class="none">No recipe found for “'+esc(q.value)+'”.</div>';
+  res.style.display='block';
+});
+document.addEventListener('click',function(e){if(!res.contains(e.target)&&e.target!==q)res.style.display='none'});
+q.addEventListener('keydown',function(e){if(e.key==='Enter'){var a=res.querySelector('a');if(a)location.href=a.href}});
 </script>
 </body>
 </html>
-
