@@ -32,6 +32,10 @@
   <p class="sub">Pick a section to see its recipes.</p>
   <div id="cats" class="grid"></div>
 
+  <h2 class="sec">A taste of Rangi's Kitchen</h2>
+  <p class="sub">A short video of some of our dishes (47 seconds, with music).</p>
+  <div class="vwrap"><video id="vid" controls playsinline preload="metadata" poster="video/poster.jpg"><source src="video/sampler.mp4" type="video/mp4">Your browser cannot play this video.</video></div>
+
   <h2 class="sec">Recipe to try today</h2>
   <p class="sub">A different pick each day – or tap for another one.</p>
   <div id="pick" class="pick"></div>
@@ -98,6 +102,8 @@ q.addEventListener('keydown',function(e){if(e.key==='Enter'){var a=res.querySele
     if(!a){a=new Audio('music.mp3');a.loop=true;a.volume=0.5}
     if(a.paused){a.play();b.classList.add('on');b.textContent='\u266A Music on'}else{a.pause();b.classList.remove('on');b.textContent='\u266A Music'}
   });
+  var v=document.getElementById('vid');
+  if(v)v.addEventListener('play',function(){if(a&&!a.paused){a.pause();b.classList.remove('on');b.textContent='♪ Music'}});
 })();
 </script>
 </body>
