@@ -53,7 +53,7 @@ var CATS=[
  ['dosa-varieties','Tiffin & Dosa'],['vegetable-cooking','Vegetable Dishes'],['kuzhambu-varities','Kuzhambu & Rasam'],
  ['thogayal-and-chutneys','Thogayal & Chutneys'],['sweetssnacksnumkins','Sweets & Snacks'],['pachadiraithasalad','Pachadi, Raita & Salad'],
  ['rice-dishes','Rice Dishes'],['recipes-shared-by','Shared by Friends'],['my-daughters-recipes',"My Daughter's Recipes"],
- ['powders','Powders'],['poems','Tamil Poems']];
+ ['powders','Powders'],['poems','Tamil Poems'],['festival','Festival Specials','pages'],['tips','Tips & Useful Info','pages'],['about','About, Feedback & More','pages']];
 function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function img(r){return r.i?'<img loading="lazy" alt="" src="images/'+r.i+'">':'<span class="ph"></span>'}
 function link(r){return 'recipes/'+r.f}
@@ -65,13 +65,13 @@ CATS.forEach(function(c){
   var items=R.filter(function(r){return r.c===c[0]});if(!items.length)return;
   var withImg=items.filter(function(r){return r.i});
   var pic=withImg.length?withImg[Math.floor(withImg.length/2)].i:'';
-  h+='<a class="cat" href="recipes/index.html#'+c[0]+'">'+(pic?'<img loading="lazy" alt="" src="images/'+pic+'">':'')+'<b>'+esc(c[1])+'</b><em>'+items.length+' recipes</em></a>';
+  h+='<a class="cat" href="recipes/index.html#'+c[0]+'">'+(pic?'<img loading="lazy" alt="" src="images/'+pic+'">':'')+'<b>'+esc(c[1])+'</b><em>'+items.length+' '+(c[2]||'recipes')+'</em></a>';
 });
 h+='<a class="cat" href="recipes/index.html#all"><b>See everything</b><em>All '+R.length+' recipes A–Z</em></a>';
 cg.innerHTML=h;
 
 /* pick of the day */
-var good=R.filter(function(r){return r.i&&r.c&&r.c!=='poems'&&r.c!=='powders'});
+var good=R.filter(function(r){return r.i&&r.c&&r.c!=='poems'&&r.c!=='powders'&&r.c!=='festival'&&r.c!=='tips'&&r.c!=='about'});
 var d=new Date(),seed=d.getFullYear()*372+d.getMonth()*31+d.getDate(),cur=seed%good.length;
 function showPick(){
   var r=good[cur];

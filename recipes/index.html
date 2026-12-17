@@ -31,7 +31,7 @@ var CATS=[['all','All'],
  ['dosa-varieties','Tiffin & Dosa'],['vegetable-cooking','Vegetable Dishes'],['kuzhambu-varities','Kuzhambu & Rasam'],
  ['thogayal-and-chutneys','Thogayal & Chutneys'],['sweetssnacksnumkins','Sweets & Snacks'],['pachadiraithasalad','Pachadi, Raita & Salad'],
  ['rice-dishes','Rice Dishes'],['recipes-shared-by','Shared by Friends'],['my-daughters-recipes',"My Daughter's Recipes"],
- ['powders','Powders'],['poems','Tamil Poems']];
+ ['powders','Powders'],['poems','Tamil Poems'],['festival','Festival Specials','pages'],['tips','Tips & Useful Info','pages'],['about','About, Feedback & More','pages']];
 function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var cur=(location.hash||'#all').slice(1);if(!CATS.some(function(c){return c[0]===cur}))cur='all';
 var q=document.getElementById('q'),list=document.getElementById('list'),cnt=document.getElementById('cnt'),fil=document.getElementById('fil');
@@ -44,7 +44,7 @@ function draw(){
   var v=q.value.trim().toLowerCase();
   var items=R.filter(function(r){return (cur==='all'||r.c===cur)&&(!v||r.t.toLowerCase().indexOf(v)>-1)});
   items.sort(function(a,b){return a.t.localeCompare(b.t)});
-  cnt.textContent=items.length+' recipe'+(items.length===1?'':'s');
+  var u=(cur==='festival'||cur==='tips'||cur==='about')?'page':'recipe';cnt.textContent=items.length+' '+u+(items.length===1?'':'s');
   list.innerHTML=items.map(function(r){
     return '<a href="'+r.f+'">'+(r.i?'<img loading="lazy" alt="" src="../images/'+r.i+'">':'<span class="ph"></span>')+'<span>'+esc(r.t)+'</span></a>'}).join('');
 }
