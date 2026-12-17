@@ -66,3 +66,6 @@ h2.sec{font:700 28px Georgia,serif;color:var(--brick-dark);margin:44px 0 6px}
 .list img,.list .ph{width:56px;height:56px;border-radius:10px;object-fit:cover}
 .list span{font-weight:600;line-height:1.25}
 @media(max-width:640px){.pick{grid-template-columns:1fr}.pick img{min-height:200px;max-height:260px}.hero{padding:40px 0 56px}.nav a{padding:8px}}
+
+.mbtn{border:1px solid var(--line);background:var(--card);color:var(--brick-dark);font:600 14px system-ui,Arial,sans-serif;padding:7px 14px;border-radius:999px;cursor:pointer;margin-left:6px}
+.mbtn.on{background:var(--brick);border-color:var(--brick);color:#fff}

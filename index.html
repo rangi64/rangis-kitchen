@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -14,7 +14,7 @@
 <body class="wide">
 <header class="top"><div class="wrap">
   <a class="brand" href="./"><img src="icon-192.png" alt="">Rangi's Kitchen</a>
-  <nav class="nav"><a href="recipes/index.html">All recipes</a><a href="https://rangi64.wordpress.com/">Blog</a></nav>
+  <nav class="nav"><a href="recipes/index.html">All recipes</a><a href="https://rangi64.wordpress.com/">Blog</a><button id="music" class="mbtn" type="button" aria-label="Play background music">&#9834; Music</button></nav>
 </div></header>
 
 <section class="hero"><div class="wrap">
@@ -90,6 +90,15 @@ q.addEventListener('input',function(){
 });
 document.addEventListener('click',function(e){if(!res.contains(e.target)&&e.target!==q)res.style.display='none'});
 q.addEventListener('keydown',function(e){if(e.key==='Enter'){var a=res.querySelector('a');if(a)location.href=a.href}});
+</script>
+<script>
+(function(){
+  var a=null,b=document.getElementById('music');if(!b)return;
+  b.addEventListener('click',function(){
+    if(!a){a=new Audio('music.mp3');a.loop=true;a.volume=0.5}
+    if(a.paused){a.play();b.classList.add('on');b.textContent='\u266A Music on'}else{a.pause();b.classList.remove('on');b.textContent='\u266A Music'}
+  });
+})();
 </script>
 </body>
 </html>
